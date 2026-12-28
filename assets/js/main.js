@@ -117,7 +117,7 @@
       fetch(FORM_ENDPOINT, { method: 'POST', body: data }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.reset();
-        show('Спасибо! Мы перезвоним вам в рабочее время (Пн–Пт, 10:00–18:00).', 'ok');
+        show('Спасибо! Мы перезвоним или напишем вам в рабочее время (Пн–Пт, 10:00–18:00).', 'ok');
       }).catch(function () {
         show('Не получилось отправить. Проверьте интернет и попробуйте ещё раз.', 'error');
       }).then(function () { btn.disabled = false; });
