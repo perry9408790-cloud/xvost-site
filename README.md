@@ -7,4 +7,4 @@
 - `assets/` — стили, скрипт, фото и видео
 - `robots.txt`, `sitemap.xml` — для поисковиков
 
-Чтобы форма заявки отправляла данные, впишите адрес приёма заявок в `FORM_ENDPOINT` в `assets/js/main.js`.
+Адрес приёма заявок указан в `FORM_ENDPOINT` в `assets/js/main.js`.

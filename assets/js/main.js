@@ -3,9 +3,9 @@
   'use strict';
 
   /* ===== Настройка формы =====
-     Сюда вставьте адрес, который будет принимать заявки (например, ваш Telegram-бот или сервер).
+     Адрес, который принимает заявки. Адрес сайта должен совпадать с SITE_ORIGIN в настройках приёма.
      Пока адрес пустой, форма не отправляет данные и предлагает клиенту позвонить. */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://xvost-bot.perry9408790.workers.dev/lead';
   var PHONE_DISPLAY = '+998 [__] [___-__-__]';
   var PHONE_LINK = 'tel:+998000000000';
 
@@ -110,16 +110,16 @@
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       show('Отправляем…');
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.value.trim(), phone: '+' + digits, page: location.href })
-      }).then(function (r) {
+      var data = new FormData();
+      data.append('name', name.value.trim());
+      data.append('phone', phone.value);
+      data.append('consent', 'on');
+      fetch(FORM_ENDPOINT, { method: 'POST', body: data }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.reset();
         show('Спасибо! Мы перезвоним вам в рабочее время (Пн–Пт, 10:00–18:00).', 'ok');
       }).catch(function () {
-        show('Не получилось отправить. Позвоните нам: <a href="' + PHONE_LINK + '">' + PHONE_DISPLAY + '</a>', 'error');
+        show('Не получилось отправить. Проверьте интернет и попробуйте ещё раз.', 'error');
       }).then(function () { btn.disabled = false; });
     });
   }
